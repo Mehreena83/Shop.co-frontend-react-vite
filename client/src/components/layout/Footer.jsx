@@ -31,7 +31,7 @@ export default function Footer() {
         <Container maxWidth="lg">
           <Grid container spacing={5}>
             {/* Left */}
-            <Grid item xs={12} md={3}>
+            <Grid xs={12} md={3}>
               <Typography
                 sx={{
                   fontWeight: 900,
@@ -78,7 +78,7 @@ export default function Footer() {
             </Grid>
 
             {/* Right Columns */}
-            <Grid item xs={12} md={9}>
+            <Grid xs={12} md={9}>
               <Grid container spacing={4}>
                 {[
                   {
@@ -113,7 +113,7 @@ export default function Footer() {
                     ],
                   },
                 ].map((section, idx) => (
-                  <Grid item xs={6} md={3} key={idx}>
+                  <Grid  xs={6} md={3} key={idx}>
                     <Typography
                       sx={{
                         fontWeight: 700,

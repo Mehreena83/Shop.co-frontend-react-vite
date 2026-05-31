@@ -16,7 +16,7 @@ export default function HeroSection() {
     >
       <Grid container alignItems="center" spacing={{ xs: 4, md: 2 }}>
         {/* LEFT CONTENT */}
-        <Grid item xs={12} md={6}>
+        <Grid xs={12} md={6}>
           <Typography
             sx={{
               fontSize: {
@@ -191,7 +191,7 @@ export default function HeroSection() {
         </Grid>
 
         {/* RIGHT IMAGE */}
-        <Grid item xs={12} md={6}>
+        <Grid xs={12} md={6}>
           <Box
             component="img"
             src={herosImage}

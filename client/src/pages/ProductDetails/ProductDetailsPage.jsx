@@ -140,7 +140,7 @@ export default function ProductDetailsPage() {
           >
             <Grid container spacing={{ xs: 4, md: 8 }} alignItems="flex-start">
               {/* LEFT IMAGE */}
-              <Grid item xs={12} md={6}>
+              <Grid xs={12} md={6}>
                 <Box
                   sx={{
                     width: "100%",
@@ -153,7 +153,7 @@ export default function ProductDetailsPage() {
               </Grid>
 
               {/* RIGHT INFO */}
-              <Grid item xs={12} md={6}>
+              <Grid  xs={12} md={6}>
                 <Box
                   sx={{
                     width: "100%",
@@ -240,7 +240,7 @@ export default function ProductDetailsPage() {
 
             <Grid container spacing={3}>
               {relatedProducts.map((item) => (
-                <Grid item xs={12} sm={6} md={3} key={item.id}>
+                <Grid  xs={12} sm={6} md={3} key={item.id}>
                   <ProductCard product={item} />
                 </Grid>
               ))}

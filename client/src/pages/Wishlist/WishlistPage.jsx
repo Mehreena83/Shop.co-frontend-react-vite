@@ -101,7 +101,7 @@ export default function WishlistPage() {
         ) : (
           <Grid container spacing={4}>
             {wishlistItems.map((item) => (
-              <Grid item xs={12} sm={6} md={4} lg={3} key={item.id}>
+              <Grid  xs={12} sm={6} md={4} lg={3} key={item.id}>
                 <Card
                   sx={{
                     borderRadius: "20px",

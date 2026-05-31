@@ -213,7 +213,7 @@ export default function ProductTabs({
                 }}
               >
                 {displayedReviews.map((review) => (
-                  <Grid item xs={12} sm={6} md={4} lg={3} key={review.id}>
+                  <Grid  xs={12} sm={6} md={4} lg={3} key={review.id}>
                     <Box
                       sx={{
                         border: "1px solid #f0f0f0",

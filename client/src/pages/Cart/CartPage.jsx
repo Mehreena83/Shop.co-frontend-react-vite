@@ -309,7 +309,7 @@ export default function CartPage() {
           <Grid container spacing={4}>
             {/* ================= LEFT ================= */}
 
-            <Grid item xs={12} lg={8}>
+            <Grid xs={12} lg={8}>
               <Card
                 elevation={0}
                 sx={{
@@ -662,7 +662,7 @@ export default function CartPage() {
 
             {/* ================= RIGHT ================= */}
 
-            <Grid item xs={12} lg={4}>
+            <Grid xs={12} lg={4}>
               <Box
                 sx={{
                   position: {

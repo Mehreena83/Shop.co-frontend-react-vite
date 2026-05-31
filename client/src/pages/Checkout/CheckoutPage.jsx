@@ -268,7 +268,7 @@ export default function CheckoutPage() {
                   />
 
                   <Grid container spacing={2}>
-                    <Grid item xs={12} sm={6}>
+                    <Grid  xs={12} sm={6}>
                       <TextField
                         fullWidth
                         label="City"
@@ -285,7 +285,7 @@ export default function CheckoutPage() {
                       />
                     </Grid>
 
-                    <Grid item xs={12} sm={6}>
+                    <Grid  xs={12} sm={6}>
                       <TextField
                         fullWidth
                         label="Pincode"
