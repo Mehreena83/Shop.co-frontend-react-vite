@@ -1,274 +1,366 @@
 import { Box, Typography, Button, Grid } from "@mui/material";
-import herosImage from "../../../assets/herosection.jpg";
 import { useNavigate } from "react-router-dom";
+import herosImage from "../../../assets/herosection.jpg";
 
 export default function HeroSection() {
   const navigate = useNavigate();
+
   return (
     <Box
       sx={{
-        px: { xs: 2, sm: 3, md: 8 },
-        py: { xs: 4, md: 6 },
-        backgroundColor: "#f5f5f5",
+        minHeight: "100vh",
+        background:
+          "linear-gradient(135deg,#f8f8f8 0%,#efefef 50%,#f8f8f8 100%)",
+        px: {
+          xs: 2,
+          sm: 4,
+          md: 8,
+        },
+        py: {
+          xs: 4,
+          md: 0,
+        },
         position: "relative",
         overflow: "hidden",
+        display: "flex",
+        alignItems: "center",
       }}
     >
-      <Grid container alignItems="center" spacing={{ xs: 4, md: 2 }}>
+      <Grid container alignItems="center">
         {/* LEFT CONTENT */}
-        <Grid xs={12} md={6}>
-          <Typography
-            sx={{
-              fontSize: {
-                xs: "34px",
-                sm: "42px",
-                md: "56px",
-              },
-              fontWeight: 900,
-              lineHeight: 1.05,
-              letterSpacing: "-1px",
-              textAlign: { xs: "center", md: "left" },
-            }}
-          >
-            FIND CLOTHES <br />
-            THAT MATCHES <br />
-            YOUR STYLE
-          </Typography>
-
-          <Typography
-            sx={{
-              mt: 3,
-              color: "#666",
-              maxWidth: "500px",
-              fontSize: {
-                xs: "14px",
-                sm: "15px",
-                md: "16px",
-              },
-              lineHeight: 1.7,
-              mx: { xs: "auto", md: 0 },
-              textAlign: { xs: "center", md: "left" },
-            }}
-          >
-            Browse through our diverse range of meticulously crafted garments,
-            designed to bring out your individuality and cater to your sense of
-            style.
-          </Typography>
-
-          {/* BUTTON */}
+        <Grid item xs={12} md={5}>
           <Box
             sx={{
-              display: "flex",
-              justifyContent: {
-                xs: "center",
-                md: "flex-start",
+              animation: "fadeUp 1s ease",
+              "@keyframes fadeUp": {
+                from: {
+                  opacity: 0,
+                  transform: "translateY(30px)",
+                },
+                to: {
+                  opacity: 1,
+                  transform: "translateY(0)",
+                },
               },
             }}
           >
-            <Button
-              onClick={() => navigate("/shop")}
+            <Box
               sx={{
-                mt: 4,
-                backgroundColor: "#000",
-                color: "#fff",
-                borderRadius: "30px",
-                px: { xs: 5, md: 4 },
-                py: 1.5,
-                width: { xs: "100%", sm: "220px", md: "auto" },
-                maxWidth: "320px",
-                textTransform: "none",
-                fontWeight: 600,
-                fontSize: "16px",
-                "&:hover": {
-                  backgroundColor: "#222",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 1.5,
+                mb: 2.5,
+                px: 2,
+                py: 1,
+                borderRadius: "999px",
+                backgroundColor: "rgba(0,0,0,0.04)",
+                border: "1px solid rgba(0,0,0,0.08)",
+                mt: 3,
+              }}
+            >
+              <Box
+                sx={{
+                  width: "8px",
+                  height: "8px",
+                  borderRadius: "50%",
+                  backgroundColor: "#000",
+                }}
+              />
+
+              <Typography
+                sx={{
+                  fontSize: "13px",
+                  fontWeight: 700,
+                  letterSpacing: "4px",
+                  color: "#555",
+                  textTransform: "uppercase",
+                }}
+              >
+                New Collection 2026
+              </Typography>
+            </Box>
+
+            <Typography
+              sx={{
+                fontSize: {
+                  xs: "42px",
+                  sm: "58px",
+                  md: "76px",
+                },
+                fontWeight: 900,
+                lineHeight: 0.95,
+                letterSpacing: "-3px",
+                textAlign: {
+                  xs: "center",
+                  md: "left",
                 },
               }}
             >
-              Shop Now
-            </Button>
-          </Box>
+              FIND CLOTHES
+              <br />
+              THAT MATCHES
+              <br />
+              YOUR STYLE
+            </Typography>
 
-          {/* STATS */}
-          <Box
-            sx={{
-              mt: 5,
-              display: "flex",
-              justifyContent: {
-                xs: "center",
-                md: "flex-start",
-              },
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: { xs: 3, md: 0 },
-              textAlign: { xs: "center", md: "left" },
-            }}
-          >
-            {/* ITEM 1 */}
-            <Box>
-              <Typography
-                sx={{
-                  fontSize: { xs: 26, md: 32 },
-                  fontWeight: 800,
-                }}
-              >
-                200+
-              </Typography>
+            <Typography
+              sx={{
+                mt: 3,
+                color: "#666",
+                maxWidth: "520px",
+                fontSize: "15px",
+                lineHeight: 1.8,
+                mx: {
+                  xs: "auto",
+                  md: 0,
+                },
+                textAlign: {
+                  xs: "center",
+                  md: "left",
+                },
+              }}
+            >
+              Browse through our diverse range of meticulously crafted garments,
+              designed to bring out your individuality and cater to your sense
+              of style.
+            </Typography>
 
-              <Typography
-                sx={{
-                  fontSize: 13,
-                  color: "#777",
-                }}
-              >
-                International Brands
-              </Typography>
-            </Box>
-
-            {/* DIVIDER */}
             <Box
               sx={{
-                height: "40px",
-                width: "1px",
-                backgroundColor: "#ddd",
-                mx: 3,
-                display: { xs: "none", md: "block" },
+                display: "flex",
+                justifyContent: {
+                  xs: "center",
+                  md: "flex-start",
+                },
               }}
-            />
-
-            {/* ITEM 2 */}
-            <Box>
-              <Typography
+            >
+              <Button
+                onClick={() => navigate("/shop")}
                 sx={{
-                  fontSize: { xs: 26, md: 32 },
-                  fontWeight: 800,
+                  mt: 4,
+                  width: "220px",
+                  height: "56px",
+                  borderRadius: "999px",
+                  backgroundColor: "#000",
+                  color: "#fff",
+                  fontSize: "16px",
+                  fontWeight: 600,
+                  textTransform: "none",
+                  transition: ".3s",
+
+                  "&:hover": {
+                    backgroundColor: "#111",
+                    transform: "translateY(-4px)",
+                    boxShadow: "0 15px 30px rgba(0,0,0,.15)",
+                  },
                 }}
               >
-                2,000+
-              </Typography>
-
-              <Typography
-                sx={{
-                  fontSize: 13,
-                  color: "#777",
-                }}
-              >
-                High-Quality Products
-              </Typography>
+                Shop Now →
+              </Button>
             </Box>
 
-            {/* DIVIDER */}
+            {/* STATS */}
             <Box
               sx={{
-                height: "40px",
-                width: "1px",
-                backgroundColor: "#ddd",
-                mx: 3,
-                display: { xs: "none", md: "block" },
+                mt: 7,
+                display: "flex",
+                justifyContent: {
+                  xs: "center",
+                  md: "flex-start",
+                },
+                flexWrap: "wrap",
+                gap: {
+                  xs: 4,
+                  md: 0,
+                },
+                textAlign: {
+                  xs: "center",
+                  md: "left",
+                },
               }}
-            />
+            >
+              <Box>
+                <Typography
+                  sx={{
+                    fontSize: {
+                      xs: "32px",
+                      md: "42px",
+                    },
+                    fontWeight: 900,
+                  }}
+                >
+                  200+
+                </Typography>
 
-            {/* ITEM 3 */}
-            <Box>
-              <Typography
-                sx={{
-                  fontSize: { xs: 26, md: 32 },
-                  fontWeight: 800,
-                }}
-              >
-                30,000+
-              </Typography>
+                <Typography color="#777" fontSize="14px">
+                  International Brands
+                </Typography>
+              </Box>
 
-              <Typography
+              <Box
                 sx={{
-                  fontSize: 13,
-                  color: "#777",
+                  width: "1px",
+                  height: "50px",
+                  backgroundColor: "#ddd",
+                  mx: 4,
+                  display: {
+                    xs: "none",
+                    md: "block",
+                  },
                 }}
-              >
-                Happy Customers
-              </Typography>
+              />
+
+              <Box>
+                <Typography
+                  sx={{
+                    fontSize: {
+                      xs: "32px",
+                      md: "42px",
+                    },
+                    fontWeight: 900,
+                  }}
+                >
+                  2,000+
+                </Typography>
+
+                <Typography color="#777" fontSize="14px">
+                  High-Quality Products
+                </Typography>
+              </Box>
+
+              <Box
+                sx={{
+                  width: "1px",
+                  height: "50px",
+                  backgroundColor: "#ddd",
+                  mx: 4,
+                  display: {
+                    xs: "none",
+                    md: "block",
+                  },
+                }}
+              />
+
+              <Box>
+                <Typography
+                  sx={{
+                    fontSize: {
+                      xs: "32px",
+                      md: "42px",
+                    },
+                    fontWeight: 900,
+                  }}
+                >
+                  30,000+
+                </Typography>
+
+                <Typography color="#777" fontSize="14px">
+                  Happy Customers
+                </Typography>
+              </Box>
             </Box>
           </Box>
         </Grid>
 
         {/* RIGHT IMAGE */}
-        <Grid xs={12} md={6}>
+        <Grid item xs={12} md={7}>
           <Box
-            component="img"
-            src={herosImage}
-            alt="hero"
             sx={{
-              width: "100%",
+              position: "relative",
               height: {
-                xs: "350px",
-                sm: "450px",
-                md: "650px",
+                xs: "450px",
+                md: "800px",
               },
-              objectFit: "cover",
-              borderRadius: { xs: "20px", md: 0 },
-
-              ml: {
-                xs: 0,
-                md: 6,
-              },
-
-              transform: {
-                xs: "none",
-                md: "translateX(100px)",
-              },
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
             }}
-          />
+          >
+            {/* Glow Effect */}
+            <Box
+              sx={{
+                position: "absolute",
+                width: {
+                  xs: "300px",
+                  md: "550px",
+                },
+                height: {
+                  xs: "300px",
+                  md: "550px",
+                },
+                borderRadius: "50%",
+                background:
+                  "radial-gradient(circle, rgba(0,0,0,0.08), transparent 70%)",
+                zIndex: 0,
+              }}
+            />
+
+            <Box
+              component="img"
+              src={herosImage}
+              alt="hero"
+              sx={{
+                width: "100%",
+                maxWidth: "800px",
+                height: "100%",
+                objectFit: "contain",
+                zIndex: 1,
+
+              }}
+            />
+
+            {/* BIG STAR */}
+            <Box
+              sx={{
+                position: "absolute",
+                top: "12%",
+                right: "6%",
+                fontSize: {
+                  xs: "50px",
+                  md: "80px",
+                },
+                lineHeight: 1,
+                color: "#000",
+                zIndex: 2,
+                animation: "float 4s ease-in-out infinite",
+
+                "@keyframes float": {
+                  "0%": {
+                    transform: "translateY(0px)",
+                  },
+                  "50%": {
+                    transform: "translateY(-10px)",
+                  },
+                  "100%": {
+                    transform: "translateY(0px)",
+                  },
+                },
+              }}
+            >
+              ✦
+            </Box>
+
+            {/* SMALL STAR */}
+            <Box
+              sx={{
+                position: "absolute",
+                top: "35%",
+                left: "8%",
+                fontSize: {
+                  xs: "25px",
+                  md: "40px",
+                },
+                lineHeight: 1,
+                color: "#000",
+                zIndex: 2,
+                animation: "float 3s ease-in-out infinite",
+              }}
+            >
+              ✦
+            </Box>
+          </Box>
         </Grid>
       </Grid>
-
-      {/* BIG STAR */}
-      <Box
-        sx={{
-          position: "absolute",
-          top: {
-            xs: "8%",
-            md: "20%",
-          },
-          right: {
-            xs: "8%",
-            md: "8%",
-          },
-          width: {
-            xs: "14px",
-            md: "20px",
-          },
-          height: {
-            xs: "14px",
-            md: "20px",
-          },
-          backgroundColor: "#000",
-          transform: "rotate(45deg)",
-        }}
-      />
-
-      {/* SMALL STAR */}
-      <Box
-        sx={{
-          position: "absolute",
-          top: {
-            xs: "48%",
-            md: "45%",
-          },
-          right: {
-            xs: "15%",
-            md: "25%",
-          },
-          width: {
-            xs: "8px",
-            md: "10px",
-          },
-          height: {
-            xs: "8px",
-            md: "10px",
-          },
-          backgroundColor: "#000",
-          transform: "rotate(45deg)",
-        }}
-      />
     </Box>
   );
 }

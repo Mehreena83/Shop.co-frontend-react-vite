@@ -1,4 +1,4 @@
-import { Box, Stack, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 
 const brands = [
   {
@@ -7,7 +7,6 @@ const brands = [
       fontFamily: "Arial, sans-serif",
       fontWeight: 500,
       letterSpacing: "1px",
-      fontSize: { xs: "18px", sm: "22px", md: "34px" },
     },
   },
   {
@@ -15,8 +14,7 @@ const brands = [
     style: {
       fontFamily: "'Times New Roman', serif",
       fontWeight: 700,
-      letterSpacing: "-2px",
-      fontSize: { xs: "20px", sm: "24px", md: "40px" },
+      letterSpacing: "-1px",
     },
   },
   {
@@ -25,7 +23,6 @@ const brands = [
       fontFamily: "'Georgia', serif",
       fontWeight: 500,
       letterSpacing: "2px",
-      fontSize: { xs: "18px", sm: "22px", md: "34px" },
     },
   },
   {
@@ -33,8 +30,7 @@ const brands = [
     style: {
       fontFamily: "'Times New Roman', serif",
       fontWeight: 700,
-      letterSpacing: "4px",
-      fontSize: { xs: "20px", sm: "24px", md: "42px" },
+      letterSpacing: "3px",
     },
   },
   {
@@ -42,8 +38,7 @@ const brands = [
     style: {
       fontFamily: "Helvetica, Arial, sans-serif",
       fontWeight: 300,
-      letterSpacing: "-1px",
-      fontSize: { xs: "16px", sm: "20px", md: "32px" },
+      letterSpacing: "0px",
     },
   },
 ];
@@ -52,56 +47,80 @@ export default function BrandStrip() {
   return (
     <Box
       sx={{
-        bgcolor: "black",
-        py: { xs: 3, md: 4 },
-        px: { xs: 2, sm: 3, md: 8 },
-        width: "100%",
+        position: "relative",
+        bgcolor: "#000",
+        py: 3.5,
         overflow: "hidden",
       }}
     >
-      <Stack
-        direction="row"
-        justifyContent={{
-          xs: "center",
-          md: "space-evenly",
-        }}
-        alignItems="center"
-        spacing={{ xs: 4, md: 8 }}
+      {/* Left Fade */}
+      <Box
         sx={{
-          width: "100%",
-          flexWrap: {
-            xs: "wrap",
-            md: "nowrap",
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: "120px",
+          height: "100%",
+          zIndex: 2,
+          background: "linear-gradient(to right, #000 0%, transparent 100%)",
+        }}
+      />
+
+      {/* Right Fade */}
+      <Box
+        sx={{
+          position: "absolute",
+          right: 0,
+          top: 0,
+          width: "120px",
+          height: "100%",
+          zIndex: 2,
+          background: "linear-gradient(to left, #000 0%, transparent 100%)",
+        }}
+      />
+
+      <Box
+        sx={{
+          display: "flex",
+          width: "max-content",
+          animation: "marquee 22s linear infinite",
+
+          "@keyframes marquee": {
+            from: {
+              transform: "translateX(0)",
+            },
+            to: {
+              transform: "translateX(-50%)",
+            },
           },
-          rowGap: {
-            xs: 3,
-            md: 0,
+
+          "&:hover": {
+            animationPlayState: "paused",
           },
         }}
       >
-        {brands.map((brand, index) => (
+        {[...brands, ...brands].map((brand, index) => (
           <Box
             key={index}
             sx={{
-              textAlign: "center",
-
-              flex: {
-                xs: "0 0 40%",
-                sm: "0 0 30%",
-                md: 1,
-              },
-
-              minWidth: 0,
+              display: "flex",
+              alignItems: "center",
             }}
           >
             <Typography
               sx={{
-                color: "white",
+                color: "rgba(255,255,255,0.9)",
+                fontSize: {
+                  xs: "24px",
+                  md: "36px",
+                },
                 whiteSpace: "nowrap",
                 transition: "0.3s",
+                px: { xs: 4, md: 6 },
 
                 "&:hover": {
-                  transform: "scale(1.05)",
+                  color: "#fff",
+                  transform: "translateY(-2px)",
                 },
 
                 ...brand.style,
@@ -109,9 +128,18 @@ export default function BrandStrip() {
             >
               {brand.name}
             </Typography>
+
+            <Typography
+              sx={{
+                color: "rgba(255,255,255,0.2)",
+                fontSize: "24px",
+              }}
+            >
+              •
+            </Typography>
           </Box>
         ))}
-      </Stack>
+      </Box>
     </Box>
   );
 }
