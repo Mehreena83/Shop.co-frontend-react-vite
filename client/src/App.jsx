@@ -10,8 +10,8 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 import OrdersPage from "./pages/Orders/OrdersPage";
 import WishlistPage from "./pages/Wishlist/WishlistPage";
 import CheckoutPage from "./pages/Checkout/CheckoutPage";
-import OrderDetailsPage from "./pages/orders/OrderDetailsPage";
-import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
+import OrderDetailsPage from "./pages/Orders/OrderDetailsPage";
+import ResetPasswordPage from "./pages/Auth/ResetPasswordPage";
 import ForgotPasswordPage from "./pages/Auth/ForgotPasswordPage";
 export default function App() {
   return (
